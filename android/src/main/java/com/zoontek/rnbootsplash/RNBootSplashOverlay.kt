@@ -204,10 +204,10 @@ class RNBootSplashOverlay(
           animationDurationMs = durationMs
           drawable.repeatCount = AnimatedImageDrawable.REPEAT_INFINITE
 
+          // Never unregister: removing the last callback nulls the drawable's callback
+          // list, and an already-posted start/end notification then crashes reading it.
           drawable.registerAnimationCallback(object : Animatable2.AnimationCallback() {
             override fun onAnimationStart(d: Drawable?) {
-              drawable.unregisterAnimationCallback(this)
-
               if (animationStartUptimeMs != 0L) {
                 return
               }
